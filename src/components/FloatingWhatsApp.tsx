@@ -28,7 +28,7 @@ export const FloatingWhatsApp: React.FC = () => {
         href={getWhatsAppGeneralUrl()}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Hubungi Admin RR Bouquet di WhatsApp"
+        aria-label="Hubungi Admin RR Bouquett di WhatsApp"
         className="relative group flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl hover:shadow-emerald-500/50 transition-all duration-300 hover:scale-105 active:scale-95"
       >
         {/* Soft pulse animation waves */}

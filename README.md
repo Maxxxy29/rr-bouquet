@@ -1,6 +1,6 @@
-# RR Bouquet — Katalog & CMS Toko Buket
+# RR Bouquett — Katalog & CMS Toko Buket
 
-Website katalog **RR Bouquet** dibangun dengan React, TypeScript, Vite, Tailwind CSS, dan **Supabase** sebagai backend (Database, Storage, dan Admin Auth), siap di-host di **Render** melalui **GitHub**.
+Website katalog **RR Bouquett** dibangun dengan React, TypeScript, Vite, Tailwind CSS, dan **Supabase** sebagai backend (Database, Storage, dan Admin Auth), siap di-host di **Render** melalui **GitHub**.
 
 - **Frontend Publik (`/`, `/produk`, `/tentang-kami`, `/kontak`)**: Bebas diakses pengunjung tanpa login. Pemesanan terhubung langsung ke WhatsApp.
 - **Dashboard Admin (`/admin`)**: Dilindungi login **Supabase Auth** (email & password admin) serta kebijakan **Row Level Security (RLS)** di database dan storage.

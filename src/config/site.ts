@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: 'RR Bouquet',
+  name: 'RR Bouquett',
   tagline: 'Setiap Buket Punya Cerita, Setiap Hadiah Punya Makna.',
   description: 'Rangkaian buket bunga cantik, kreatif, dan berkelas untuk wisuda, anniversary, ulang tahun, dan momen spesial Anda.',
   phoneRaw: '6285196254499', // WhatsApp format
@@ -53,7 +53,7 @@ export function getWhatsAppOrderUrl(
     maximumFractionDigits: 0,
   }).format(price);
 
-  const message = `Halo RR Bouquet, saya tertarik memesan produk berikut dari website:
+  const message = `Halo RR Bouquett, saya tertarik memesan produk berikut dari website:
 - *Nama Produk:* ${productName}
 - *Perkiraan Harga:* ${formattedPrice}${category ? `\n- *Kategori:* ${category}` : ''}
 
@@ -66,7 +66,7 @@ Mohon info ketersediaan slot dan jadwal pengirimannya. Terima kasih!`;
  * Generate custom order WhatsApp link
  */
 export function getWhatsAppCustomOrderUrl(phoneRaw: string = SITE_CONFIG.phoneRaw): string {
-  const message = `Halo RR Bouquet, saya ingin konsultasi pemesanan buket kustom:
+  const message = `Halo RR Bouquett, saya ingin konsultasi pemesanan buket kustom:
 - *Acara/Momen:* (Wisuda / Anniversary / Ulang Tahun / Event)
 - *Target Budget:* Rp ...
 - *Tema Warna / Request Khusus:* ...
@@ -80,6 +80,6 @@ Mohon bantuan rekomendasi desain dan ketersediaan slotnya. Terima kasih!`;
  * Generate general consultation WhatsApp link
  */
 export function getWhatsAppGeneralUrl(phoneRaw: string = SITE_CONFIG.phoneRaw): string {
-  const message = `Halo RR Bouquet, saya ingin bertanya dan konsultasi seputar pemesanan buket bunga.`;
+  const message = `Halo RR Bouquett, saya ingin bertanya dan konsultasi seputar pemesanan buket bunga.`;
   return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }

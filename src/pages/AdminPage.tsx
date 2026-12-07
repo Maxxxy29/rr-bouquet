@@ -326,7 +326,7 @@ export const AdminPage: React.FC = () => {
               Login Dashboard Admin
             </h1>
             <p className="text-xs text-stone-500 mt-1">
-              Masuk dengan akun admin Supabase untuk mengelola katalog RR Bouquet.
+              Masuk dengan akun admin Supabase untuk mengelola katalog RR Bouquett.
             </p>
           </div>
 
@@ -348,7 +348,7 @@ export const AdminPage: React.FC = () => {
                 autoComplete="email"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@rrbouquet.com"
+                placeholder="admin@rrbouquett.com"
                 className="w-full p-2.5 bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-stone-900"
               />
             </div>
@@ -427,7 +427,7 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <h1 className="font-serif text-2xl font-bold text-stone-900">
-              Dashboard Manajemen RR Bouquet
+              Dashboard Manajemen RR Bouquett
             </h1>
             <p className="text-xs text-stone-500 mt-1">
               Upload foto buket langsung dari galeri HP/laptop, kelola harga, dan tandai bestseller.

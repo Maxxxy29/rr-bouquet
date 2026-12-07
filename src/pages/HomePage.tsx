@@ -46,7 +46,7 @@ export const HomePage: React.FC = () => {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-stone-600 max-w-2xl font-normal leading-relaxed">
-            Hadirkan ungkapan rasa bahagia dan cinta kepada orang terdekat dengan buket premium dirangkai penuh kehangatan oleh RR Bouquet.
+            Hadirkan ungkapan rasa bahagia dan cinta kepada orang terdekat dengan buket premium dirangkai penuh kehangatan oleh RR Bouquett.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
               <div className="absolute left-2 sm:left-6 top-4 w-48 sm:w-56 aspect-[3/4] bg-white p-2 rounded-xl shadow-lg transform -rotate-6 hover:rotate-0 hover:z-30 transition-all duration-300">
                 <img
                   src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80"
-                  alt="Buket RR Bouquet"
+                  alt="Buket RR Bouquett"
                   className="w-full h-full object-cover rounded-lg"
                 />
               </div>
@@ -122,7 +122,7 @@ export const HomePage: React.FC = () => {
               <div className="absolute right-4 sm:right-16 top-0 w-44 sm:w-52 aspect-[3/4] bg-white p-2 rounded-xl shadow-lg transform rotate-6 hover:rotate-0 hover:z-30 transition-all duration-300">
                 <img
                   src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=600&q=80"
-                  alt="Buket Wisuda RR Bouquet"
+                  alt="Buket Wisuda RR Bouquett"
                   className="w-full h-full object-cover rounded-lg"
                 />
               </div>
@@ -156,11 +156,11 @@ export const HomePage: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <img
                     src="/images/logorrbouquet.jpeg"
-                    alt="RR Bouquet"
+                    alt="RR Bouquett"
                     className="w-10 h-10 rounded-full object-cover border border-stone-200 shadow-sm"
                   />
                   <div className="flex flex-col">
-                    <span className="font-serif text-base font-bold text-stone-900">RR Bouquet Studio</span>
+                    <span className="font-serif text-base font-bold text-stone-900">RR Bouquett Studio</span>
                     <span className="text-xs text-stone-500">Florist & Gift Artisan</span>
                   </div>
                 </div>

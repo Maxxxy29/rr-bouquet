@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
               className="h-16 w-16 rounded-full object-cover shadow-lg border-2 border-stone-700 mb-3 group-hover:scale-105 transition-transform"
             />
             <span className="font-serif text-3xl sm:text-4xl font-bold tracking-widest text-white group-hover:text-stone-300 transition-colors">
-              RR BOUQUET
+              RR BOUQUETT
             </span>
           </Link>
           <p className="max-w-md text-stone-400 text-sm italic font-serif">
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-1">
             <span>© 2026 Copyright</span>
             <span className="text-stone-400">•</span>
-            <span>RR Bouquet. All rights reserved.</span>
+            <span>RR Bouquett. All rights reserved.</span>
           </div>
           <div>
             <span className="hover:text-stone-300 cursor-pointer">Terms and Conditions</span>

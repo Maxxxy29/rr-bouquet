@@ -13,7 +13,7 @@ export const AboutPage: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-semibold tracking-widest uppercase text-stone-500">
-            Tentang RR Bouquet
+            Tentang RR Bouquett
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-normal text-stone-900 mt-2">
             Rangkaian Penuh Makna untuk Setiap Momen Berharga
@@ -31,7 +31,7 @@ export const AboutPage: React.FC = () => {
                 Cerita Kami
               </h2>
               <p>
-                <strong>RR Bouquet</strong> berawal dari kecintaan kami terhadap keindahan bunga dan seni merangkai hadiah. Bagi kami, buket bukan sekadar hadiah seremonial biasa, melainkan media untuk mengungkapkan rasa bangga, apresiasi, kasih sayang, dan doa yang tulus.
+                <strong>RR Bouquett</strong> berawal dari kecintaan kami terhadap keindahan bunga dan seni merangkai hadiah. Bagi kami, buket bukan sekadar hadiah seremonial biasa, melainkan media untuk mengungkapkan rasa bangga, apresiasi, kasih sayang, dan doa yang tulus.
               </p>
               <p>
                 Setiap buket dirangkai secara teliti dengan tangan (*handcrafted*), menggabungkan estetika warna yang harmonis, teknik pembungkusan (*wrapping*) gaya modern ala Korea, serta pemilihan material terbaik.
@@ -52,7 +52,7 @@ export const AboutPage: React.FC = () => {
         <div className="mb-16">
           <div className="text-center mb-10">
             <h2 className="font-serif text-2xl sm:text-3xl text-stone-900">
-              Mengapa Memilih RR Bouquet?
+              Mengapa Memilih RR Bouquett?
             </h2>
             <p className="text-xs sm:text-sm text-stone-500 mt-1">
               3 Komitmen utama kami dalam setiap buket yang Anda pesan
@@ -107,7 +107,7 @@ export const AboutPage: React.FC = () => {
             Ingin merangkai buket impian Anda bersama kami?
           </h3>
           <p className="text-xs sm:text-sm text-stone-600 mt-2 max-w-md mx-auto">
-            Diskusikan kebutuhan bunga atau hadiah Anda langsung dengan admin RR Bouquet.
+            Diskusikan kebutuhan bunga atau hadiah Anda langsung dengan admin RR Bouquett.
           </p>
           <div className="mt-6">
             <a

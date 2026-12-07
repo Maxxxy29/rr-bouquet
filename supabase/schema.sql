@@ -1,5 +1,5 @@
 -- ========================================================
--- RR BOUQUET — DATABASE SCHEMA, AUTH RLS & STORAGE (SUPABASE)
+-- RR BOUQUETT — DATABASE SCHEMA, AUTH RLS & STORAGE (SUPABASE)
 -- Aman dijalankan berulang kali (Idempotent)
 -- ========================================================
 

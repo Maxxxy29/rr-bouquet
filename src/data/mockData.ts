@@ -136,7 +136,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     id: 'testi-4',
     customerName: 'Nadia Safitri',
     rating: 5,
-    comment: 'Adminnya ramah dan fast respons banget di WA. Request warna wrapping pink pastel diturutin rapi banget. Makasih banyak RR Bouquet!',
+    comment: 'Adminnya ramah dan fast respons banget di WA. Request warna wrapping pink pastel diturutin rapi banget. Makasih banyak RR Bouquett!',
     photoUrl: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=400&q=80',
     event: 'Buket Ulang Tahun',
   },
@@ -157,7 +157,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: 'Apakah sudah termasuk kartu ucapan?',
-    answer: 'Ya! Setiap pembelian buket di RR Bouquet sudah GRATIS kartu ucapan eksklusif. Anda bisa menitipkan pesan khusus yang ingin dituliskan saat mengonfirmasi pesanan di WhatsApp.',
+    answer: 'Ya! Setiap pembelian buket di RR Bouquett sudah GRATIS kartu ucapan eksklusif. Anda bisa menitipkan pesan khusus yang ingin dituliskan saat mengonfirmasi pesanan di WhatsApp.',
   },
   {
     question: 'Metode pembayaran apa saja yang diterima?',

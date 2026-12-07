@@ -53,7 +53,7 @@ export const ProductsPage: React.FC = () => {
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold tracking-widest uppercase text-stone-500">
-            Katalog RR Bouquet
+            Katalog RR Bouquett
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-normal text-stone-900 mt-2">
             Rangkaian Bunga & Kado Pilihan

@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
               className="h-11 w-11 rounded-full object-cover shadow-sm border border-stone-200 transition-transform group-hover:scale-105"
             />
             <span className="font-serif text-2xl font-bold tracking-tight text-stone-900 group-hover:text-rose-900 transition-colors">
-              RR BOUQUET
+              RR BOUQUETT
             </span>
           </Link>
 
