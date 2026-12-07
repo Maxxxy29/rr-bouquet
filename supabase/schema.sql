@@ -3,6 +3,9 @@
 -- Aman dijalankan berulang kali (Idempotent)
 -- ========================================================
 
+-- 0. Pastikan role anon & authenticated punya akses ke schema public
+grant usage on schema public to anon, authenticated;
+
 -- 1. Tabel Produk
 create table if not exists public.products (
   id uuid default gen_random_uuid() primary key,
@@ -17,6 +20,10 @@ create table if not exists public.products (
   size text default 'Medium',
   includes text[] default array['Wrapping Waterproof', 'Gratis Kartu Ucapan']
 );
+
+-- Hak akses level tabel (wajib selain RLS agar tidak muncul "permission denied for table products")
+grant select on table public.products to anon;
+grant select, insert, update, delete on table public.products to authenticated;
 
 -- Aktifkan Row Level Security (RLS)
 alter table public.products enable row level security;
@@ -62,6 +69,10 @@ create table if not exists public.store_settings (
   value text not null,
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+-- Hak akses level tabel untuk store_settings
+grant select on table public.store_settings to anon;
+grant select, insert, update, delete on table public.store_settings to authenticated;
 
 alter table public.store_settings enable row level security;
 
