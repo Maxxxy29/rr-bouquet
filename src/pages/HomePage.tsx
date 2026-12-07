@@ -7,10 +7,11 @@ import { ProductDetailModal } from '../components/ProductDetailModal';
 import { TestimonialSlider } from '../components/TestimonialSlider';
 import { INITIAL_PRODUCTS, INITIAL_TESTIMONIALS } from '../data/mockData';
 import type { Product } from '../types';
-import { getWhatsAppGeneralUrl, getWhatsAppCustomOrderUrl } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 import { getProducts } from '../lib/supabase';
 
 export const HomePage: React.FC = () => {
+  const { getWhatsAppGeneralUrl, getWhatsAppCustomOrderUrl } = useStoreSettings();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
 

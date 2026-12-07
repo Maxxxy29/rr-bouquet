@@ -1,32 +1,56 @@
-# React + TypeScript + Vite
+# RR Bouquet — Katalog & CMS Toko Buket
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website katalog **RR Bouquet** dibangun dengan React, TypeScript, Vite, Tailwind CSS, dan **Supabase** sebagai backend (Database, Storage, dan Admin Auth), siap di-host di **Render** melalui **GitHub**.
 
-Currently, two official plugins are available:
+- **Frontend Publik (`/`, `/produk`, `/tentang-kami`, `/kontak`)**: Bebas diakses pengunjung tanpa login. Pemesanan terhubung langsung ke WhatsApp.
+- **Dashboard Admin (`/admin`)**: Dilindungi login **Supabase Auth** (email & password admin) serta kebijakan **Row Level Security (RLS)** di database dan storage.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 1. Setup Supabase (Backend, Database, Storage & Auth)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Buka project Anda di [Supabase](https://supabase.com).
+2. Masuk ke **SQL Editor**, salin dan jalankan seluruh isi file [`supabase/schema.sql`](./supabase/schema.sql).
+   - Script ini aman dijalankan ulang (idempotent).
+   - Membuat tabel `products`, `store_settings`, bucket storage `bouquets`, dan membatasi operasi tulis (`INSERT`, `UPDATE`, `DELETE`) hanya untuk admin yang login.
+3. Buat akun admin:
+   - Buka **Authentication -> Users -> Add user -> Create new user**.
+   - Masukkan email dan password admin Anda (centang *Auto Confirm User*).
+4. Matikan pendaftaran publik:
+   - Buka **Authentication -> Sign In / Providers** (atau **User Signups**).
+   - Nonaktifkan **Allow new users to sign up** agar tidak ada orang luar yang dapat membuat akun admin.
+5. Ambil kredensial API di **Project Settings -> API**:
+   - `Project URL` -> `VITE_SUPABASE_URL`
+   - `anon` / `publishable` key -> `VITE_SUPABASE_ANON_KEY`
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 2. Jalankan di Lokal
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env
+# Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 3. Push ke GitHub & Deploy ke Render
+
+1. Commit dan push perubahan ke repository GitHub (`main`):
+   ```bash
+   git add .
+   git commit -m "Setup admin auth, store settings, and Render deployment"
+   git push origin main
+   ```
+2. Di dashboard [Render](https://render.com):
+   - **Cara Otomatis (Blueprint)**: Pilih **New -> Blueprint**, pilih repo GitHub Anda — Render akan membaca [`render.yaml`](./render.yaml) secara otomatis.
+   - **Cara Manual (Static Site)**: Pilih **New -> Static Site**, hubungkan repo GitHub Anda, lalu atur:
+     - **Build Command**: `npm ci && npm run build`
+     - **Publish Directory**: `dist`
+     - **Redirects/Rewrites**: Source `/*`, Destination `/index.html`, Action `Rewrite`
+3. Tambahkan **Environment Variables** di Render:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+4. Trigger deploy dan buka `/admin` untuk login sebagai admin.

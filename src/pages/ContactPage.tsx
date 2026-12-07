@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Clock, MapPin, ChevronDown, HelpCircle, Send } from 'lucide-react';
 import { InstagramIcon } from '../components/InstagramIcon';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { SITE_CONFIG, getWhatsAppGeneralUrl } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 import { FAQ_ITEMS } from '../data/mockData';
 
 export const ContactPage: React.FC = () => {
+  const { phoneDisplay, instagram, instagramHandle, getWhatsAppGeneralUrl } = useStoreSettings();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
@@ -45,7 +47,7 @@ export const ContactPage: React.FC = () => {
                 Layanan pesan cepat, cek ketersediaan slot, dan konsultasi desain.
               </p>
               <p className="text-sm font-semibold text-stone-800 mt-3">
-                {SITE_CONFIG.phoneDisplay}
+                {phoneDisplay}
               </p>
             </div>
             <a
@@ -72,11 +74,11 @@ export const ContactPage: React.FC = () => {
                 Ikuti galeri karya terbaru kami, tips hadiah, dan inspirasi buket.
               </p>
               <p className="text-sm font-semibold text-stone-800 mt-3">
-                {SITE_CONFIG.instagramHandle}
+                {instagramHandle}
               </p>
             </div>
             <a
-              href={SITE_CONFIG.instagram}
+              href={instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-full transition shadow-sm"

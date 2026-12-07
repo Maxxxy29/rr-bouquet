@@ -2,7 +2,8 @@ import React from 'react';
 import { X, Check, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import type { Product } from '../types';
-import { getWhatsAppOrderUrl, SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -10,6 +11,7 @@ interface ProductDetailModalProps {
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product, onClose }) => {
+  const { getWhatsAppOrderUrl } = useStoreSettings();
   if (!product) return null;
 
   const formattedPrice = new Intl.NumberFormat('id-ID', {

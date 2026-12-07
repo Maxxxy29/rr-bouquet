@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SITE_CONFIG, getWhatsAppGeneralUrl } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 export const Navbar: React.FC = () => {
+  const { getWhatsAppGeneralUrl } = useStoreSettings();
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 

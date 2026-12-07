@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { getWhatsAppGeneralUrl } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 export const FloatingWhatsApp: React.FC = () => {
+  const { getWhatsAppGeneralUrl } = useStoreSettings();
   const [showTooltip, setShowTooltip] = useState(true);
 
   return (

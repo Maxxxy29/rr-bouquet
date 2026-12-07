@@ -5,10 +5,11 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import { INITIAL_PRODUCTS, CATEGORIES } from '../data/mockData';
 import type { Product } from '../types';
-import { getWhatsAppCustomOrderUrl } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 import { getProducts } from '../lib/supabase';
 
 export const ProductsPage: React.FC = () => {
+  const { getWhatsAppCustomOrderUrl } = useStoreSettings();
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
@@ -43,7 +44,7 @@ export const ProductsPage: React.FC = () => {
       }
       return 0;
     });
-  }, [selectedCategory, searchQuery, sortBy]);
+  }, [products, selectedCategory, searchQuery, sortBy]);
 
   return (
     <div className="min-h-screen bg-[#faf9f6] py-12 sm:py-16">

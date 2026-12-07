@@ -12,9 +12,41 @@ export const SITE_CONFIG = {
 };
 
 /**
+ * Normalize Indonesian phone number into WhatsApp international format (62...)
+ */
+export function normalizeWhatsAppPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  if (!digits) return SITE_CONFIG.phoneRaw;
+  if (digits.startsWith('0')) return `62${digits.slice(1)}`;
+  if (digits.startsWith('62')) return digits;
+  return `62${digits}`;
+}
+
+/**
+ * Extract @handle from an Instagram URL or handle string
+ */
+export function extractInstagramHandle(urlOrHandle: string): string {
+  const trimmed = urlOrHandle.trim();
+  if (!trimmed) return SITE_CONFIG.instagramHandle;
+  if (trimmed.startsWith('@')) return trimmed;
+  try {
+    const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    const segment = url.pathname.split('/').filter(Boolean)[0];
+    return segment ? `@${segment}` : SITE_CONFIG.instagramHandle;
+  } catch {
+    return SITE_CONFIG.instagramHandle;
+  }
+}
+
+/**
  * Generate dynamic WhatsApp order link
  */
-export function getWhatsAppOrderUrl(productName: string, price: number, category?: string): string {
+export function getWhatsAppOrderUrl(
+  productName: string,
+  price: number,
+  category?: string,
+  phoneRaw: string = SITE_CONFIG.phoneRaw
+): string {
   const formattedPrice = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -27,13 +59,13 @@ export function getWhatsAppOrderUrl(productName: string, price: number, category
 
 Mohon info ketersediaan slot dan jadwal pengirimannya. Terima kasih!`;
 
-  return `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 
 /**
  * Generate custom order WhatsApp link
  */
-export function getWhatsAppCustomOrderUrl(): string {
+export function getWhatsAppCustomOrderUrl(phoneRaw: string = SITE_CONFIG.phoneRaw): string {
   const message = `Halo RR Bouquet, saya ingin konsultasi pemesanan buket kustom:
 - *Acara/Momen:* (Wisuda / Anniversary / Ulang Tahun / Event)
 - *Target Budget:* Rp ...
@@ -41,13 +73,13 @@ export function getWhatsAppCustomOrderUrl(): string {
 
 Mohon bantuan rekomendasi desain dan ketersediaan slotnya. Terima kasih!`;
 
-  return `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 
 /**
  * Generate general consultation WhatsApp link
  */
-export function getWhatsAppGeneralUrl(): string {
+export function getWhatsAppGeneralUrl(phoneRaw: string = SITE_CONFIG.phoneRaw): string {
   const message = `Halo RR Bouquet, saya ingin bertanya dan konsultasi seputar pemesanan buket bunga.`;
-  return `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }

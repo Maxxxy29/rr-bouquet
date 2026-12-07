@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { InstagramIcon } from './InstagramIcon';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SITE_CONFIG, getWhatsAppGeneralUrl } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 export const Footer: React.FC = () => {
+  const { phoneDisplay, instagram, instagramHandle, getWhatsAppGeneralUrl } = useStoreSettings();
   return (
     <footer className="bg-[#18181b] text-stone-300 pt-16 pb-12 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,13 +30,13 @@ export const Footer: React.FC = () => {
           {/* Social Links */}
           <div className="flex items-center gap-6 mt-6">
             <a
-              href={SITE_CONFIG.instagram}
+              href={instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-stone-800/60 hover:bg-stone-700/80 text-stone-200 text-xs tracking-wider transition"
             >
               <InstagramIcon className="w-4 h-4 text-pink-400" />
-              <span>{SITE_CONFIG.instagramHandle}</span>
+              <span>{instagramHandle}</span>
             </a>
             <a
               href={getWhatsAppGeneralUrl()}
@@ -43,7 +45,7 @@ export const Footer: React.FC = () => {
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-stone-800/60 hover:bg-stone-700/80 text-stone-200 text-xs tracking-wider transition"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>{SITE_CONFIG.phoneDisplay}</span>
+              <span>{phoneDisplay}</span>
             </a>
           </div>
         </div>

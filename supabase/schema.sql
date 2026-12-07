@@ -1,5 +1,5 @@
 -- ========================================================
--- RR BOUQUET — DATABASE SCHEMA & STORAGE SETUP (SUPABASE)
+-- RR BOUQUET — DATABASE SCHEMA, AUTH RLS & STORAGE (SUPABASE)
 -- Aman dijalankan berulang kali (Idempotent)
 -- ========================================================
 
@@ -18,24 +18,42 @@ create table if not exists public.products (
   includes text[] default array['Wrapping Waterproof', 'Gratis Kartu Ucapan']
 );
 
--- Aktifkan RLS
+-- Aktifkan Row Level Security (RLS)
 alter table public.products enable row level security;
 
--- Hapus policy lama jika sudah ada agar tidak error 42710
+-- Hapus policy lama (termasuk policy versi terbuka sebelumnya)
 drop policy if exists "Allow public read on products" on public.products;
 drop policy if exists "Allow all operations for products" on public.products;
+drop policy if exists "Allow authenticated insert on products" on public.products;
+drop policy if exists "Allow authenticated update on products" on public.products;
+drop policy if exists "Allow authenticated delete on products" on public.products;
 
--- Buat ulang policy
-create policy "Allow public read on products" 
-  on public.products 
-  for select 
+-- Publik (pengunjung website) hanya boleh membaca katalog produk
+create policy "Allow public read on products"
+  on public.products
+  for select
+  to anon, authenticated
   using (true);
 
-create policy "Allow all operations for products" 
-  on public.products 
-  for all 
+-- Hanya admin yang login (authenticated) yang boleh menambah, mengubah, dan menghapus produk
+create policy "Allow authenticated insert on products"
+  on public.products
+  for insert
+  to authenticated
+  with check (true);
+
+create policy "Allow authenticated update on products"
+  on public.products
+  for update
+  to authenticated
   using (true)
   with check (true);
+
+create policy "Allow authenticated delete on products"
+  on public.products
+  for delete
+  to authenticated
+  using (true);
 
 
 -- 2. Tabel Pengaturan Toko
@@ -49,56 +67,95 @@ alter table public.store_settings enable row level security;
 
 drop policy if exists "Allow public read on store_settings" on public.store_settings;
 drop policy if exists "Allow all operations for store_settings" on public.store_settings;
+drop policy if exists "Allow authenticated insert on store_settings" on public.store_settings;
+drop policy if exists "Allow authenticated update on store_settings" on public.store_settings;
+drop policy if exists "Allow authenticated delete on store_settings" on public.store_settings;
 
-create policy "Allow public read on store_settings" 
-  on public.store_settings 
-  for select 
+-- Publik boleh membaca kontak toko (WhatsApp & Instagram)
+create policy "Allow public read on store_settings"
+  on public.store_settings
+  for select
+  to anon, authenticated
   using (true);
 
-create policy "Allow all operations for store_settings" 
-  on public.store_settings 
-  for all 
+-- Hanya admin yang login yang boleh mengubah pengaturan toko
+create policy "Allow authenticated insert on store_settings"
+  on public.store_settings
+  for insert
+  to authenticated
+  with check (true);
+
+create policy "Allow authenticated update on store_settings"
+  on public.store_settings
+  for update
+  to authenticated
   using (true)
   with check (true);
 
+create policy "Allow authenticated delete on store_settings"
+  on public.store_settings
+  for delete
+  to authenticated
+  using (true);
+
 -- Isi pengaturan awal toko
-insert into public.store_settings (key, value) 
-values 
-  ('phone_number', '085196254499'),
+insert into public.store_settings (key, value)
+values
+  ('phone_number', '0851-9625-4499'),
   ('instagram_url', 'https://www.instagram.com/rrbouqett?xtok=MXVqMGFxZThyNjB2bA==')
 on conflict (key) do nothing;
 
 
 -- 3. Storage Bucket untuk Foto Buket
-insert into storage.buckets (id, name, public) 
+insert into storage.buckets (id, name, public)
 values ('bouquets', 'bouquets', true)
 on conflict (id) do update set public = true;
 
 drop policy if exists "Public Access to Bouquets Bucket" on storage.objects;
 drop policy if exists "Allow upload to Bouquets Bucket" on storage.objects;
 drop policy if exists "Allow update and delete to Bouquets Bucket" on storage.objects;
+drop policy if exists "Allow authenticated upload to Bouquets Bucket" on storage.objects;
+drop policy if exists "Allow authenticated update to Bouquets Bucket" on storage.objects;
+drop policy if exists "Allow authenticated delete to Bouquets Bucket" on storage.objects;
 
-create policy "Public Access to Bouquets Bucket" 
-  on storage.objects 
-  for select 
+-- Publik boleh melihat foto buket
+create policy "Public Access to Bouquets Bucket"
+  on storage.objects
+  for select
+  to anon, authenticated
   using (bucket_id = 'bouquets');
 
-create policy "Allow upload to Bouquets Bucket" 
-  on storage.objects 
-  for insert 
+-- Hanya admin yang login yang boleh upload, update, dan hapus foto buket
+create policy "Allow authenticated upload to Bouquets Bucket"
+  on storage.objects
+  for insert
+  to authenticated
   with check (bucket_id = 'bouquets');
 
-create policy "Allow update and delete to Bouquets Bucket" 
-  on storage.objects 
-  for delete 
+create policy "Allow authenticated update to Bouquets Bucket"
+  on storage.objects
+  for update
+  to authenticated
+  using (bucket_id = 'bouquets')
+  with check (bucket_id = 'bouquets');
+
+create policy "Allow authenticated delete to Bouquets Bucket"
+  on storage.objects
+  for delete
+  to authenticated
   using (bucket_id = 'bouquets');
 
 
--- 4. Masukkan Data Produk Awal (Opsional)
+-- 4. Data Produk Awal (Idempotent: hanya dimasukkan jika slug belum ada)
 insert into public.products (name, slug, price, category, description, image_url, is_bestseller, size)
-values 
-  ('Classic Pastel Rose Bouquet', 'classic-pastel-rose', 185000, 'Buket Romantis / Anniversary', 'Rangkaian mawar premium bernuansa pastel lembut dipadukan dengan daun eucalyptus dan kertas wrapping Korean style tahan air.', 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80', true, 'Medium'),
-  ('Graduation Sunshine Bloom', 'graduation-sunshine-bloom', 165000, 'Buket Wisuda & Sidang', 'Pilihan favorit untuk perayaan wisuda dan sidang! Kombinasi bunga matahari segar dan aksen pita satin elegan.', 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80', true, 'Medium'),
-  ('Sweet Peach Romantic Symphony', 'sweet-peach-romantic', 245000, 'Buket Romantis / Anniversary', 'Kombinasi mewah bunga mawar peach, carnation, dan aster impor untuk hadiah hari jadi, ulang tahun, atau lamaran.', 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80', true, 'Large'),
-  ('Snack & Chocolate Tower Bouquet', 'snack-chocolate-tower', 145000, 'Buket Snack & Uang', 'Buket kombinasi cokelat premium dan camilan favorit yang disusun rapi serta estetik.', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80', true, 'Medium')
-on conflict do nothing;
+select v.name, v.slug, v.price, v.category, v.description, v.image_url, v.is_bestseller, v.size
+from (
+  values
+    ('Classic Pastel Rose Bouquet', 'classic-pastel-rose', 185000, 'Buket Romantis / Anniversary', 'Rangkaian mawar premium bernuansa pastel lembut dipadukan dengan daun eucalyptus dan kertas wrapping Korean style tahan air.', 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80', true, 'Medium'),
+    ('Graduation Sunshine Bloom', 'graduation-sunshine-bloom', 165000, 'Buket Wisuda & Sidang', 'Pilihan favorit untuk perayaan wisuda dan sidang! Kombinasi bunga matahari segar dan aksen pita satin elegan.', 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80', true, 'Medium'),
+    ('Sweet Peach Romantic Symphony', 'sweet-peach-romantic', 245000, 'Buket Romantis / Anniversary', 'Kombinasi mewah bunga mawar peach, carnation, dan aster impor untuk hadiah hari jadi, ulang tahun, atau lamaran.', 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80', true, 'Large'),
+    ('Snack & Chocolate Tower Bouquet', 'snack-chocolate-tower', 145000, 'Buket Snack & Uang', 'Buket kombinasi cokelat premium dan camilan favorit yang disusun rapi serta estetik.', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80', true, 'Medium')
+) as v(name, slug, price, category, description, image_url, is_bestseller, size)
+where not exists (
+  select 1 from public.products p where p.slug = v.slug
+);

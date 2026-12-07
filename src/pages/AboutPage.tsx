@@ -1,9 +1,11 @@
 import React from 'react';
 import { Sparkles, Heart, Award } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { SITE_CONFIG, getWhatsAppGeneralUrl } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 export const AboutPage: React.FC = () => {
+  const { getWhatsAppGeneralUrl } = useStoreSettings();
   return (
     <div className="min-h-screen bg-[#faf9f6] py-16 sm:py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

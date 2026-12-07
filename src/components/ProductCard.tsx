@@ -2,7 +2,7 @@ import React from 'react';
 import { Eye } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import type { Product } from '../types';
-import { getWhatsAppOrderUrl } from '../config/site';
+import { useStoreSettings } from '../context/StoreSettingsContext';
 
 interface ProductCardProps {
   product: Product;
@@ -10,6 +10,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
+  const { getWhatsAppOrderUrl } = useStoreSettings();
   const formattedPrice = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
