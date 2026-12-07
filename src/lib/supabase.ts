@@ -163,6 +163,21 @@ export async function getProducts(): Promise<Product[]> {
   return getLocalProducts();
 }
 
+export async function getAdminProducts(): Promise<Product[]> {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('products')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new Error(error.message || 'Gagal memuat produk dari Supabase.');
+    }
+    return (data ?? []).map((item) => mapProductRow(item as ProductRow));
+  }
+  return getLocalProducts();
+}
+
 export async function createProduct(product: Omit<Product, 'id'>): Promise<Product> {
   if (supabase) {
     const { data, error } = await supabase
@@ -251,13 +266,19 @@ export async function toggleProductBestseller(
   const newStatus = !currentStatus;
 
   if (supabase) {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('products')
       .update({ is_bestseller: newStatus })
-      .eq('id', id);
+      .eq('id', id)
+      .select('id, is_bestseller');
 
     if (error) {
       throw new Error(error.message || 'Gagal mengubah status bestseller.');
+    }
+    if (!data || data.length === 0) {
+      throw new Error(
+        'Status bestseller tidak berubah di database. Pastikan sesi login admin valid dan policy UPDATE di Supabase aktif.'
+      );
     }
     return newStatus;
   }
@@ -270,9 +291,19 @@ export async function toggleProductBestseller(
 
 export async function removeProduct(id: string): Promise<boolean> {
   if (supabase) {
-    const { error } = await supabase.from('products').delete().eq('id', id);
+    const { data, error } = await supabase
+      .from('products')
+      .delete()
+      .eq('id', id)
+      .select('id');
+
     if (error) {
       throw new Error(error.message || 'Gagal menghapus produk dari Supabase.');
+    }
+    if (!data || data.length === 0) {
+      throw new Error(
+        'Produk gagal terhapus di database (0 baris terhapus). Pastikan Anda sudah menjalankan ulang supabase/schema.sql dan login sebagai admin.'
+      );
     }
     return true;
   }

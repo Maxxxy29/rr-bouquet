@@ -18,9 +18,7 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     async function load() {
       const data = await getProducts();
-      if (data && data.length > 0) {
-        setProducts(data);
-      }
+      setProducts(data);
     }
     load();
   }, []);

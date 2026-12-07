@@ -32,7 +32,7 @@ import {
   onAdminAuthStateChange,
   signInAdmin,
   signOutAdmin,
-  getProducts,
+  getAdminProducts,
   createProduct,
   updateProduct,
   toggleProductBestseller,
@@ -83,6 +83,8 @@ export const AdminPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
+  const [deletingProduct, setDeletingProduct] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
   const [productForm, setProductForm] = useState(INITIAL_FORM_STATE);
@@ -116,11 +118,17 @@ export const AdminPage: React.FC = () => {
     if (!canManage) return;
 
     let mounted = true;
-    getProducts().then((data) => {
-      if (!mounted) return;
-      setProducts(data);
-      setProductsLoaded(true);
-    });
+    getAdminProducts()
+      .then((data) => {
+        if (!mounted) return;
+        setProducts(data);
+        setProductsLoaded(true);
+      })
+      .catch((err) => {
+        if (!mounted) return;
+        setActionError(err instanceof Error ? err.message : 'Gagal memuat data katalog.');
+        setProductsLoaded(true);
+      });
 
     return () => {
       mounted = false;
@@ -214,14 +222,19 @@ export const AdminPage: React.FC = () => {
     }
   };
 
-  const handleDeleteProduct = async (id: string) => {
-    if (!confirm('Yakin ingin menghapus buket ini dari katalog?')) return;
+  const handleConfirmDeleteProduct = async () => {
+    if (!deleteTarget) return;
     setActionError('');
+    setDeletingProduct(true);
     try {
-      await removeProduct(id);
-      setProducts((prev) => prev.filter((p) => p.id !== id));
+      await removeProduct(deleteTarget.id);
+      setProducts((prev) => prev.filter((p) => p.id !== deleteTarget.id));
+      setDeleteTarget(null);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Gagal menghapus produk.');
+      setDeleteTarget(null);
+    } finally {
+      setDeletingProduct(false);
     }
   };
 
@@ -858,7 +871,8 @@ export const AdminPage: React.FC = () => {
                             <Pencil className="w-4 h-4" />
                           </button>
                           <button
-                            onClick={() => handleDeleteProduct(item.id)}
+                            type="button"
+                            onClick={() => setDeleteTarget(item)}
                             className="p-1.5 text-stone-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition"
                             title="Hapus Buket"
                           >
@@ -873,6 +887,38 @@ export const AdminPage: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Modal Konfirmasi Hapus Buket */}
+        {deleteTarget && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
+            <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200">
+              <h3 className="font-serif text-lg font-bold text-stone-900">
+                Hapus Buket?
+              </h3>
+              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+                Buket <strong>{deleteTarget.name}</strong> akan dihapus permanen dari katalog. Tindakan ini tidak dapat dibatalkan.
+              </p>
+              <div className="mt-5 flex justify-end gap-2 text-xs">
+                <button
+                  type="button"
+                  disabled={deletingProduct}
+                  onClick={() => setDeleteTarget(null)}
+                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  disabled={deletingProduct}
+                  onClick={handleConfirmDeleteProduct}
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg disabled:opacity-50"
+                >
+                  {deletingProduct ? 'Menghapus...' : 'Ya, Hapus'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
